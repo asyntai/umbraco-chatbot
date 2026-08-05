@@ -9,7 +9,7 @@
 
     <!-- NuGet package metadata -->
     <PackageId>Asyntai.Umbraco.Chatbot</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.0.2</Version>
     <Authors>Asyntai</Authors>
     <Company>Asyntai</Company>
     <Product>Asyntai - AI Chatbot for Umbraco</Product>
@@ -37,12 +37,10 @@
     <None Include="icon.png" Pack="true" PackagePath="" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Content Update="App_Plugins\**\*" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="contentFiles\any\any\App_Plugins\Asyntai" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Include="build\**\*" Pack="true" PackagePath="build" />
-  </ItemGroup>
+  <!-- The backoffice files live in wwwroot so they ship as static web assets and are
+       served at /App_Plugins/Asyntai/. Umbraco reads package manifests from both the
+       content root and the web root, so nothing has to be copied into the host project.
+       They must NOT live in a top-level App_Plugins folder: Umbraco.Cms.Targets adds
+       App_Plugins\** to DefaultItemExcludes, so those files are invisible to the build. -->
 
 </Project>

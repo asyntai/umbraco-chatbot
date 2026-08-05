@@ -1,0 +1,12 @@
+@model Asyntai.Umbraco.Chatbot.Models.AsyntaiSettings
+@{
+    var siteId = Model?.SiteId ?? string.Empty;
+    var scriptUrl = Model?.ScriptUrl ?? "https://asyntai.com/static/js/chat-widget.js";
+    var siteIdJson = System.Text.Json.JsonSerializer.Serialize(siteId);
+    var scriptUrlJson = System.Text.Json.JsonSerializer.Serialize(scriptUrl);
+}
+@if (!string.IsNullOrWhiteSpace(siteId))
+{
+    @* Inject the widget script only after the page's load event: an async script tag still holds the load event open until its fetch times out, so an unreachable Asyntai server would delay the page. *@
+    <script>(function(){var l=function(){var s=document.createElement("script");s.src=@Html.Raw(scriptUrlJson);s.async=true;s.setAttribute("data-asyntai-id",@Html.Raw(siteIdJson));document.head.appendChild(s)};if(document.readyState==="complete"){l()}else{window.addEventListener("load",l)}})();</script>
+}

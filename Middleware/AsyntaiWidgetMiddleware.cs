@@ -60,7 +60,10 @@ public class AsyntaiWidgetMiddleware
         var siteIdJson = JsonSerializer.Serialize(settings.SiteId);
         var scriptUrlJson = JsonSerializer.Serialize(settings.ScriptUrl);
 
-        var injection = $@"<script type=""text/javascript"">(function(){{var s=document.createElement(""script"");s.async=true;s.defer=true;s.src={scriptUrlJson};s.setAttribute(""data-asyntai-id"",{siteIdJson});s.charset=""UTF-8"";var f=document.getElementsByTagName(""script"")[0];if(f&&f.parentNode){{f.parentNode.insertBefore(s,f);}}else{{(document.head||document.documentElement).appendChild(s);}}}})()</script>";
+        // Inject the widget script only after the page's load event: a script
+        // started before load still holds the load event open until its fetch
+        // times out, so an unreachable Asyntai server would delay the page.
+        var injection = $@"<script type=""text/javascript"">(function(){{var l=function(){{var s=document.createElement(""script"");s.src={scriptUrlJson};s.async=true;s.setAttribute(""data-asyntai-id"",{siteIdJson});document.head.appendChild(s)}};if(document.readyState===""complete""){{l()}}else{{window.addEventListener(""load"",l)}}}})();</script>";
 
         // Inject before </body> or append at the end
         if (responseBody.Contains("</body>", StringComparison.OrdinalIgnoreCase))

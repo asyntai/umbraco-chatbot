@@ -19,6 +19,6 @@ public class AsyntaiWidgetViewComponent : ViewComponent
     public IViewComponentResult Invoke()
     {
         var settings = _settingsService.GetSettings();
-        return View("~/App_Plugins/Asyntai/Views/Widget.cshtml", settings);
+        return View("~/Views/Asyntai/Widget.cshtml", settings);
     }
 }

@@ -1,4 +1,4 @@
-using System.Text.Encodings.Web;
+using System.Text.Json;
 using Asyntai.Umbraco.Chatbot.Services;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 
@@ -28,14 +28,17 @@ public class AsyntaiWidgetTagHelper : TagHelper
             return;
         }
 
-        var siteId = HtmlEncoder.Default.Encode(settings.SiteId);
-        var scriptUrl = HtmlEncoder.Default.Encode(settings.ScriptUrl);
+        var siteIdJson = JsonSerializer.Serialize(settings.SiteId);
+        var scriptUrlJson = JsonSerializer.Serialize(settings.ScriptUrl);
 
+        // Inject the widget script only after the page's load event: an async
+        // script tag still holds the load event open until its fetch times out,
+        // so an unreachable Asyntai server would delay the page.
         output.TagName = "script";
-        output.Attributes.SetAttribute("async", null);
-        output.Attributes.SetAttribute("defer", null);
-        output.Attributes.SetAttribute("src", scriptUrl);
-        output.Attributes.SetAttribute("data-asyntai-id", siteId);
         output.TagMode = TagMode.StartTagAndEndTag;
+        output.Content.SetHtmlContent(
+            "(function(){var l=function(){var s=document.createElement(\"script\");s.src=" + scriptUrlJson
+            + ";s.async=true;s.setAttribute(\"data-asyntai-id\"," + siteIdJson
+            + ");document.head.appendChild(s)};if(document.readyState===\"complete\"){l()}else{window.addEventListener(\"load\",l)}})();");
     }
 }
