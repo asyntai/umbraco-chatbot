@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.1] - 2026-11-25
+
+### Changed
+- Package metadata now lists every supported Umbraco version (14 to 18).
+
 ## [1.1.0] - 2026-11-25
 
 ### Added
