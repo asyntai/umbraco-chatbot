@@ -1,30 +1,21 @@
 using Asyntai.Umbraco.Chatbot.Middleware;
 using Microsoft.AspNetCore.Builder;
-using Umbraco.Cms.Core;
 using Umbraco.Cms.Web.Common.ApplicationBuilder;
 
 namespace Asyntai.Umbraco.Chatbot.Startup;
 
 /// <summary>
 /// Pipeline filter that adds the Asyntai widget middleware to the Umbraco pipeline.
+/// Built on Umbraco's own filter class, so new pipeline stages in later
+/// Umbraco versions need no change here.
 /// </summary>
-public class AsyntaiPipelineFilter : IUmbracoPipelineFilter
+public static class AsyntaiPipelineFilter
 {
-    public string Name => "Asyntai";
-
-    public void OnEndpoints(IApplicationBuilder app)
+    public static UmbracoPipelineFilter Create()
     {
-        // Not needed
-    }
-
-    public void OnPostPipeline(IApplicationBuilder app)
-    {
-        // Add our middleware at the end of the pipeline
-        app.UseMiddleware<AsyntaiWidgetMiddleware>();
-    }
-
-    public void OnPrePipeline(IApplicationBuilder app)
-    {
-        // Not needed
+        return new UmbracoPipelineFilter("Asyntai")
+        {
+            PostPipeline = app => app.UseMiddleware<AsyntaiWidgetMiddleware>(),
+        };
     }
 }

@@ -15,13 +15,15 @@ public class AsyntaiComposer : IComposer
 {
     public void Compose(IUmbracoBuilder builder)
     {
-        // Register the settings service as singleton
         builder.Services.AddSingleton<AsyntaiSettingsService>();
+        builder.Services.AddSingleton<AsyntaiRemote>();
+        builder.Services.AddSingleton<AsyntaiFeedService>();
+        builder.Services.AddTransient<AsyntaiPageSource>();
 
         // Register the pipeline filter to auto-inject middleware
         builder.Services.Configure<UmbracoPipelineOptions>(options =>
         {
-            options.AddFilter(new AsyntaiPipelineFilter());
+            options.AddFilter(AsyntaiPipelineFilter.Create());
         });
     }
 }

@@ -9,6 +9,7 @@ Create and launch AI assistant/chatbot for your Umbraco website in minutes. It t
 - **Knows your website**: Customized just for you; it follows your instructions.
 - **Works in all languages**: Automatically detects and answers in the visitor's language.
 - **Fast responses (1-3s)**: Keeps customers from bouncing.
+- **Reads your pages directly**: Optionally shares your published pages with the chatbot, so its answers stay up to date. Unpublished and members-only pages are never shared.
 
 Asyntai brings an always on, human like AI assistant to your Umbraco website that turns more visitors into customers. It greets shoppers the moment they need help, answers questions instantly, and keeps conversations moving so fewer people bounce and **more decide to buy**. Because it learns from your guidance, it speaks in your brand's voice, follows your policies, and focuses only on what matters to your business.
 
@@ -37,12 +38,12 @@ dotnet add package Asyntai.Umbraco.Chatbot
 1. Install the package and rebuild your site
 2. Go to the Umbraco backoffice
 3. Navigate to **Settings** > **Asyntai AI Chatbot**
-4. Click **"Get started"** and connect your Asyntai account
+4. Leave **Share my published pages with the chatbot** ticked (recommended), click **"Get started"** and connect your Asyntai account
 5. Done! The chatbot widget will appear on all your public pages. Set up your chatbot at [asyntai.com/dashboard](https://asyntai.com/dashboard)
 
 ## Requirements
 
-- Umbraco 14, 15, 16, or 17
+- Umbraco 14, 15, 16, 17 or 18
 - .NET 8.0, .NET 9.0, or .NET 10.0
 
 ## Older Umbraco Versions

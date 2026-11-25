@@ -2,10 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
-## [1.0.2] - 2026-08-05
+## [1.1.0] - 2026-11-25
+
+### Added
+- The chatbot can now read your published pages directly, so its answers stay up to date (optional).
+- Support for Umbraco 18.
 
 ### Changed
-- Packaging improvements for the backoffice dashboard and widget.
+- Improvements to the plugin settings screen.
+
+## [1.0.2] - 2026-08-03
+
+### Fixed
+- The backoffice dashboard files were missing from the NuGet package, so the
+  **Settings > Asyntai AI Chatbot** section never appeared after installing.
+  They now ship as static web assets and are picked up automatically.
+- The widget view used by the `AsyntaiWidget` view component was not compiled
+  into the assembly, so manual widget placement failed at runtime.
 
 ## [1.0.0] - 2024
 

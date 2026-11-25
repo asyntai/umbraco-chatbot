@@ -19,8 +19,10 @@ public class AsyntaiWidgetMiddleware
 
     public async Task InvokeAsync(HttpContext context, AsyntaiSettingsService settingsService)
     {
-        // Skip backoffice requests
-        if (context.Request.Path.StartsWithSegments("/umbraco"))
+        // Skip backoffice requests, the feed, and the feed's own page renders
+        if (context.Request.Path.StartsWithSegments("/umbraco")
+            || context.Request.Path.StartsWithSegments(AsyntaiFeedService.FeedPath)
+            || context.Request.Headers[AsyntaiFeedService.RenderHeader] == "1")
         {
             await _next(context);
             return;
