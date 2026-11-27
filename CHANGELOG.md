@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.3] - 2026-11-27
+
+### Changed
+- Package metadata update for Umbraco 17 and 18.
+
+## [1.1.2] - 2026-11-27
+
+### Changed
+- Package metadata update for Umbraco 16 and 18.
+
 ## [1.1.1] - 2026-11-25
 
 ### Changed
