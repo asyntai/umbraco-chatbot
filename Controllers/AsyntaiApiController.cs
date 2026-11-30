@@ -30,12 +30,14 @@ public class AsyntaiApiController : ManagementApiControllerBase
     private readonly AsyntaiSettingsService _settings;
     private readonly AsyntaiRemote _remote;
     private readonly AsyntaiPageSource _pages;
+    private readonly AsyntaiChanges _changes;
 
-    public AsyntaiApiController(AsyntaiSettingsService settings, AsyntaiRemote remote, AsyntaiPageSource pages)
+    public AsyntaiApiController(AsyntaiSettingsService settings, AsyntaiRemote remote, AsyntaiPageSource pages, AsyntaiChanges changes)
     {
         _settings = settings;
         _remote = remote;
         _pages = pages;
+        _changes = changes;
     }
 
     [HttpGet("settings")]
@@ -186,7 +188,13 @@ public class AsyntaiApiController : ManagementApiControllerBase
             // no token for this site yet, so the owner signs in once more.
             return Ok(new AsyntaiShareAnswer { Ok = false, NeedsConnect = true });
         }
+        var wasOn = _settings.GetSettings().FeedEnabled;
         _settings.Change(s => s.FeedEnabled = on);
+        if (on && !wasOn)
+        {
+            // Read the pages now, not at the next daily read.
+            _changes.Mark();
+        }
         return Ok(new AsyntaiShareAnswer { Ok = true, Enabled = on });
     }
 

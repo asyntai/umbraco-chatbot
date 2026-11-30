@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.1] - 2026-11-30
+
+### Changed
+- Package metadata update for Umbraco 14, 15 and 17.
+
+## [1.2.0] - 2026-11-30
+
+### Added
+- Pages you publish, unpublish, move or protect now reach the chatbot without waiting for the daily update.
+
 ## [1.1.3] - 2026-11-27
 
 ### Changed

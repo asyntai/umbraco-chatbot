@@ -9,7 +9,7 @@
 
     <!-- NuGet package metadata -->
     <PackageId>Asyntai.Umbraco.Chatbot</PackageId>
-    <Version>1.1.3</Version>
+    <Version>1.2.1</Version>
     <Authors>Asyntai</Authors>
     <Company>Asyntai</Company>
     <Product>Asyntai - AI Chatbot for Umbraco</Product>
